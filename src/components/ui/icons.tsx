@@ -28,6 +28,7 @@ import { Devpost } from "./icons/devpost";
 import { Expo } from "./icons/expo";
 import { Link } from "./icons/link";
 import { MachineLearning } from "./icons/machineLearning";
+import { Sparkles } from "./icons/sparkles";
 import { Docker } from "./icons/docker";
 import { Vite } from "./icons/vite";
 import { OpenAI } from "./icons/openAI";
@@ -65,6 +66,10 @@ const icons = {
   suitcase: {
     type: "svg",
     svg: Suitcase,
+  },
+  sparkles: {
+    type: "svg",
+    svg: Sparkles,
   },
   graduationHat: {
     type: "svg",

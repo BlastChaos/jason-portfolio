@@ -12,6 +12,8 @@ type Props = {
   icon: IconsType;
   lang: Locale;
   levelNames: Record<Proficency, string>;
+  /** Spans the full row, with three columns of skills on large screens. */
+  wide?: boolean;
 };
 
 export const SkillBlock: React.FC<Props> = (props: Props) => {
@@ -37,7 +39,9 @@ export const SkillBlock: React.FC<Props> = (props: Props) => {
         </div>
         <Typography type={"h3"} text={props.title} className="font-bold text-2xl" />
       </div>
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-4">
+      <div
+        className={`grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-4 ${props.wide ? "lg:grid-cols-3" : ""}`}
+      >
         {skills.map((skill, index) => (
           <SkillCard
             key={`${props.title}-${index}`}

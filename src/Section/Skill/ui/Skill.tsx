@@ -45,6 +45,22 @@ export const Skill: React.FC<Props> = async (props: Props) => {
             />
           </CustomAnimation>
 
+          <CustomAnimation
+            type="slideUpFadeIn"
+            delay={0.3}
+            duration={0.7}
+            className="md:col-span-2"
+          >
+            <SkillBlock
+              title={skill.softSkill.ai}
+              skills={skillsInfo.ai}
+              icon={"sparkles"}
+              lang={props.lang}
+              levelNames={levelNames}
+              wide
+            />
+          </CustomAnimation>
+
           <CustomAnimation type="slideUpFadeIn" delay={0.3} duration={0.7}>
             <SkillBlock
               title={skill.softSkill.devOpsAndTools}

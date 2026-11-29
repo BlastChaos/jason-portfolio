@@ -8,6 +8,7 @@ export type Skill = {
 type SkillsInfo = {
   frontend: Skill[];
   backendAndData: Skill[];
+  ai: Skill[];
   devOpsAndTools: Skill[];
   softSkills: Skill[];
 };
@@ -114,6 +115,39 @@ export const skillsInfo: SkillsInfo = {
       proficiency: "proficient",
     },
   ],
+  // Levels match what the brain dumps can back up; RAG and fine-tuning are left out because they haven't been done.
+  ai: [
+    {
+      name: { en: "LLM agents & tool calling", fr: "Agents LLM et appels d’outils" },
+      proficiency: "proficient",
+    },
+    {
+      name: { en: "MCP servers", fr: "Serveurs MCP" },
+      proficiency: "proficient",
+    },
+    {
+      name: {
+        en: "Claude Code & Cursor",
+        fr: "Claude Code et Cursor",
+      },
+      proficiency: "proficient",
+    },
+    {
+      name: { en: "Mastra & Vercel AI SDK", fr: "Mastra et Vercel AI SDK" },
+      proficiency: "proficient",
+    },
+    {
+      name: {
+        en: "OpenAI Realtime (voice)",
+        fr: "OpenAI Realtime (voix)",
+      },
+      proficiency: "intermediate",
+    },
+    {
+      name: { en: "LLM observability & evals", fr: "Observabilité et évaluation des LLM" },
+      proficiency: "intermediate",
+    },
+  ],
   devOpsAndTools: [
     {
       name: {
@@ -141,10 +175,6 @@ export const skillsInfo: SkillsInfo = {
     {
       name: { en: "Google Cloud", fr: "Google Cloud" },
       proficiency: "familiar",
-    },
-    {
-      name: { en: "OpenAI & AI", fr: "OpenAI & IA" },
-      proficiency: "intermediate",
     },
     {
       name: { en: "Kubernetes", fr: "Kubernetes" },
