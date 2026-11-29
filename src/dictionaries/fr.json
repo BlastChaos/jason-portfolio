@@ -105,8 +105,7 @@
     "familiar": "Connaissance de base",
     "familiarDescription": "Utilisé dans des prototypes ou de petits projets ; capable de lire et de modifier du code avec accompagnement. Peut ne pas avoir livré des systèmes à grande échelle.",
     "learning": "En apprentissage",
-    "learningDescription": "A récemment commencé à explorer la technologie (cours, tutoriels, projets ludiques). Pas encore utilisé en production.",
-    "levelsInfo": "Ce que signifient les niveaux"
+    "learningDescription": "A récemment commencé à explorer la technologie (cours, tutoriels, projets ludiques). Pas encore utilisé en production."
   },
   "metadata": {
     "title": "Jason Brutus | Portfolio",

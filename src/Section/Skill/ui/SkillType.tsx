@@ -1,6 +1,5 @@
-import { Typography } from "@/components/ui/typography";
 import { getDictionary, Locale } from "@/dictionaries/dictionaries";
-import { InfoTooltip } from "./InfoTooltip";
+import { LevelLegendItem } from "./LevelLegendItem";
 import { LevelMeter } from "./LevelMeter";
 import { proficency, Proficency } from "../utilities/proficency";
 
@@ -32,20 +31,28 @@ export const SkillType: React.FC<Props> = async (props: Props) => {
     },
   };
 
+  const levels = Object.entries(proficencyInfo);
+
   return (
-    <div className="relative flex md:flex-row flex-col gap-4">
-      <div className="md:hidden flex justify-center">
-        <InfoTooltip label={skill.levelsInfo} info={Object.values(proficencyInfo)} />
+    <>
+      {/* Desktop: hover, focus or click a level to read what it means */}
+      <div className="hidden md:flex flex-row flex-wrap justify-center gap-3">
+        {levels.map(([key, value]) => (
+          <LevelLegendItem key={key} {...value} />
+        ))}
       </div>
-      {Object.entries(proficencyInfo).map(([key, value]) => (
-        <div key={key} className="flex flex-row gap-1 items-center">
-          <LevelMeter level={value.level} className="mr-1" />
-          <Typography type={"md"} text={value.name} />
-        </div>
-      ))}
-      <div className="md:flex hidden items-center">
-        <InfoTooltip label={skill.levelsInfo} info={Object.values(proficencyInfo)} />
-      </div>
-    </div>
+      {/* Phones can't hover, and small tap targets are worse than reading, so the meanings are shown */}
+      <dl className="md:hidden flex flex-col gap-3 w-full">
+        {levels.map(([key, value]) => (
+          <div key={key} className="flex flex-col gap-0.5">
+            <dt className="flex items-center gap-2 font-semibold">
+              <LevelMeter level={value.level} />
+              {value.name}
+            </dt>
+            <dd className="text-sm text-muted-foreground">{value.description}</dd>
+          </div>
+        ))}
+      </dl>
+    </>
   );
 };
