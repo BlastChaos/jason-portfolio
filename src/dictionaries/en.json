@@ -8,10 +8,11 @@
     "resume": "Resume",
     "education": "Education",
     "skill": "Skills",
-    "backToTop": "Back to top"
+    "backToTop": "Back to top",
+    "caseStudies": "Case studies"
   },
   "hero": {
-    "work": "See my projects",
+    "work": "See my work",
     "contactMe": "Email me",
     "introduction": "Hey! I'm",
     "description": "Based in Montréal, with {years}+ years shipping production web and mobile apps in React, React Native, TypeScript and Node.js. Lately, I build AI agents that work inside real products. Fluent in French and English.",
@@ -20,7 +21,9 @@
       "mobile": "React Native developer",
       "ai": "AI agent builder",
       "cka": "Kubernetes (CKA)"
-    }
+    },
+    "currently": "Full-stack developer at Civalgo",
+    "tagline": "I build the offline app construction crews log their day in, and the AI that fills it in for them."
   },
   "headers": {
     "aboutMe": "About me",
@@ -34,7 +37,9 @@
     "skill": "Skills & Expertise",
     "skillQuote": "I have no special talent. I am only passionately curious.",
     "contact": "Contact me",
-    "contactQuote": "My belief is that communication is the best way to create strong relationships."
+    "contactQuote": "My belief is that communication is the best way to create strong relationships.",
+    "caseStudies": "Case studies",
+    "caseStudiesQuote": "What the problem was, what I decided, and what changed, with the numbers."
   },
   "contact": {
     "description1": "I'm always open to discussing new opportunities, interesting projects, or just having a chat about technology.",
@@ -114,5 +119,16 @@
   "footer": {
     "rights": "All rights reserved.",
     "builtWith": "Built with"
+  },
+  "caseStudies": {
+    "read": "Read the case study",
+    "comingSoon": "Write-up coming soon",
+    "tools": "Tools",
+    "back": "All case studies"
+  },
+  "freelance": {
+    "title": "Need an app built?",
+    "description": "I take on freelance projects: web and mobile apps, AI features and offline sync. Tell me what you’re building.",
+    "cta": "Email me about your project"
   }
 }

@@ -8,10 +8,11 @@
     "resume": "CV",
     "education": "Éducation",
     "skill": "Compétences",
-    "backToTop": "Retour en haut"
+    "backToTop": "Retour en haut",
+    "caseStudies": "Études de cas"
   },
   "hero": {
-    "work": "Voir mes projets",
+    "work": "Voir mon travail",
     "contactMe": "Écrivez-moi",
     "introduction": "Salut! Je suis",
     "description": "Basé à Montréal, avec plus de {years} ans d’expérience à livrer des applications web et mobiles en production avec React, React Native, TypeScript et Node.js. Depuis peu, je conçois des agents IA intégrés à de vrais produits. Bilingue français et anglais.",
@@ -20,7 +21,9 @@
       "mobile": "Développeur React Native",
       "ai": "Concepteur d’agents IA",
       "cka": "Kubernetes (CKA)"
-    }
+    },
+    "currently": "Développeur full stack chez Civalgo",
+    "tagline": "Je développe l’application hors ligne où les équipes de chantier consignent leur journée, et l’IA qui la remplit pour elles."
   },
   "headers": {
     "aboutMe": "À propos de moi",
@@ -34,7 +37,9 @@
     "skill": "Skills & Expertise",
     "skillQuote": "Je n’ai pas de talent particulier. Je suis seulement passionnément curieux.",
     "contact": "Contactez-moi",
-    "contactQuote": "Ma conviction est que la communication est le meilleur moyen de créer des relations solides."
+    "contactQuote": "Ma conviction est que la communication est le meilleur moyen de créer des relations solides.",
+    "caseStudies": "Études de cas",
+    "caseStudiesQuote": "Le problème, ce que j’ai décidé et ce qui a changé, chiffres à l’appui."
   },
   "contact": {
     "description1": "Je suis toujours ouvert à discuter de nouvelles opportunités, de projets intéressants ou simplement de parler de technologie.",
@@ -115,5 +120,16 @@
   "footer": {
     "rights": "Tous droits réservés.",
     "builtWith": "Construit avec"
+  },
+  "caseStudies": {
+    "read": "Lire l’étude de cas",
+    "comingSoon": "Bientôt en ligne",
+    "tools": "Outils",
+    "back": "Toutes les études de cas"
+  },
+  "freelance": {
+    "title": "Besoin d’une application?",
+    "description": "J’accepte des mandats à la pige : applications web et mobiles, fonctionnalités d’IA et synchronisation hors ligne. Parlez-moi de votre projet.",
+    "cta": "M’écrire au sujet de votre projet"
   }
 }

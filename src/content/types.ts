@@ -57,3 +57,41 @@ export type WorkInfo = {
     }
   >;
 };
+
+export type CaseStudyAccent = "amber" | "sky" | "pink" | "mint";
+
+export type CaseStudyMedia =
+  | { kind: "syncChart" }
+  | { kind: "phones"; screens: string[] }
+  | { kind: "image"; src: string }
+  // Until the real screenshot or clip exists, the card says what will go there.
+  | { kind: "placeholder"; label: Record<Locale, string> };
+
+export type CaseStudyBlock =
+  | { type: "paragraph"; text: string }
+  | { type: "list"; items: string[] }
+  | { type: "table"; head: string[]; rows: string[][] }
+  | { type: "syncChart" };
+
+export type CaseStudySection = { heading: string; blocks: CaseStudyBlock[] };
+
+export type CaseStudyInfo = {
+  slug: string;
+  accent: CaseStudyAccent;
+  companyName: string;
+  year: number;
+  tags: string[];
+  media: CaseStudyMedia;
+  content: Record<
+    Locale,
+    {
+      title: string;
+      metric: string;
+      metricLabel: string;
+      summary: string;
+      role?: string;
+      /** The full write-up. Without it the card shows "coming soon" instead of linking. */
+      sections?: CaseStudySection[];
+    }
+  >;
+};
