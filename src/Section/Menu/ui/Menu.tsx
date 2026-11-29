@@ -19,17 +19,19 @@ export const Menu: React.FC<Props> = async (props: Props) => {
 
   return (
     <div className="fixed md:flex top-0 z-10 w-full">
-      <Card animationType="none" className="flex flex-row h-menu gap-4 w-full rounded-b-md">
-        <div className="container mx-auto md:px-0 px-2 lg:px-8 flex flex-row items-center">
+      <Card animationType="none" className="flex flex-row h-menu gap-4 w-full rounded-b-md p-0">
+        {/* Three columns on desktop: name left, sections centred, résumé right. Side margins match the hero gutter so the name lines up with the hero text. */}
+        <div className="w-full px-[clamp(1.5rem,8vw,9rem)] flex flex-row items-center md:grid md:grid-cols-[1fr_auto_1fr] md:gap-6">
           <Link
             href="#home"
-            className="font-display text-3xl font-semibold leading-none whitespace-nowrap"
+            className="font-display text-3xl font-semibold leading-none whitespace-nowrap justify-self-start"
           >
             Jason Brutus
           </Link>
-          <div className="ml-auto   flex-row items-center gap-5 p-4 hidden md:flex">
+          <nav className="hidden md:flex items-center">
             <MenuSections sections={props.sections} />
-
+          </nav>
+          <div className="hidden md:flex justify-self-end">
             <DownloadResume lang={props.lang} resumeText={menu.resume} className="" />
           </div>
           <div className="flex md:hidden ml-auto items-center gap-2">

@@ -6,7 +6,6 @@ import { Contact } from "./Contact";
 import Link from "next/link";
 import { EMAIL_URL } from "@/Section/ContactMe/utilities/contactInfo";
 import { CustomAnimation } from "@/Section/shared/ui/CustomAnimation";
-import { DownloadResume } from "@/Section/Menu/ui/DownloadResume";
 import { GridMotion } from "./GridMotion";
 import { getHeroTiles } from "../utilities/heroTiles";
 import styles from "./Hero.module.css";
@@ -15,7 +14,7 @@ type Props = {
   lang: Locale;
 };
 export const Hero: React.FC<Props> = async (props: Props) => {
-  const { hero, menu } = await getDictionary(props.lang);
+  const { hero } = await getDictionary(props.lang);
 
   return (
     <div className={styles.hero}>
@@ -56,7 +55,6 @@ export const Hero: React.FC<Props> = async (props: Props) => {
                 className="w-full"
               />
             </Link>
-            <DownloadResume lang={props.lang} resumeText={menu.resume} size="lg" />
             <Link href={`#case-studies`}>
               <TextIconButton
                 text={hero.work}
