@@ -9,7 +9,9 @@
     "education": "Éducation",
     "skill": "Compétences",
     "backToTop": "Retour en haut",
-    "caseStudies": "Études de cas"
+    "caseStudies": "Études de cas",
+    "open": "Ouvrir le menu",
+    "close": "Fermer le menu"
   },
   "hero": {
     "work": "Voir mon travail",
