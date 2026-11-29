@@ -19,7 +19,7 @@ export const Menu: React.FC<Props> = async (props: Props) => {
 
   return (
     <div className="fixed md:flex top-0 z-10 w-full">
-      <Card animationType="none" className="flex flex-row h-menu gap-4 w-full rounded-b-md p-0">
+      <Card animationType="none" className="flex flex-row h-menu gap-4 w-full rounded-t-none rounded-b-md p-0">
         {/* Three columns on desktop: name left, sections centred, résumé right. Side margins match the hero gutter so the name lines up with the hero text. */}
         <div className="w-full px-[clamp(1.5rem,8vw,9rem)] flex flex-row items-center md:grid md:grid-cols-[1fr_auto_1fr] md:gap-6">
           <Link
