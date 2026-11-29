@@ -21,17 +21,18 @@ export const Menu: React.FC<Props> = async (props: Props) => {
     <div className="fixed md:flex top-0 z-10 w-full">
       <Card animationType="none" className="flex flex-row h-menu gap-4 w-full rounded-b-md">
         <div className="container mx-auto md:px-0 px-2 lg:px-8 flex flex-row items-center">
-          <Typography
-            text="＜JasonBrutus /＞"
-            type="h3"
-            className={"cursor-default whitespace-nowrap"}
-          />
+          <Link
+            href="#home"
+            className="font-display text-3xl font-semibold leading-none whitespace-nowrap"
+          >
+            Jason Brutus
+          </Link>
           <div className="ml-auto   flex-row items-center gap-5 p-4 hidden md:flex">
             <MenuSections sections={props.sections} />
 
-            <DownloadResume lang={props.lang} resumeText={menu.resume} />
+            <DownloadResume lang={props.lang} resumeText={menu.resume} className="" />
           </div>
-          <div className="flex md:hidden ml-auto ">
+          <div className="flex md:hidden ml-auto items-center gap-2">
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <IconButton icon={"hamburger"} variant={"ghost"} />

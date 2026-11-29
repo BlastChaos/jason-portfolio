@@ -5,6 +5,7 @@ import { Card } from "@/components/ui/card";
 import { CustomAnimation } from "@/Section/shared/ui/CustomAnimation";
 import Link from "next/link";
 import { CopyEmailButton } from "./CopyEmailButton";
+import { TextIconButton } from "@/components/ui/button";
 import {
   EMAIL_ADDRESS,
   EMAIL_URL,
@@ -17,7 +18,7 @@ type Props = {
   lang: Locale;
 };
 export const ContactMe: React.FC<Props> = async (props: Props) => {
-  const { contact } = await getDictionary(props.lang);
+  const { contact, freelance } = await getDictionary(props.lang);
 
   const contactMethods = [
     {
@@ -114,6 +115,29 @@ export const ContactMe: React.FC<Props> = async (props: Props) => {
           </CustomAnimation>
         ))}
       </div>
+
+      <CustomAnimation
+        type="slideUpFadeIn"
+        delay={0.4}
+        duration={1}
+        className="max-w-4xl mx-auto w-full"
+      >
+        <div className="flex flex-col md:flex-row md:items-center gap-6 rounded-2xl border border-mint/40 bg-mint/10 p-6 md:p-8">
+          <div className="flex flex-col gap-2 md:flex-1">
+            <h3 className="font-display text-4xl font-semibold leading-none">{freelance.title}</h3>
+            <p className="text-muted-foreground max-w-xl">{freelance.description}</p>
+          </div>
+          <Link href={EMAIL_URL} className="shrink-0">
+            <TextIconButton
+              text={freelance.cta}
+              icon="mail"
+              size="lg"
+              variant="default"
+              className="w-full"
+            />
+          </Link>
+        </div>
+      </CustomAnimation>
     </div>
   );
 };

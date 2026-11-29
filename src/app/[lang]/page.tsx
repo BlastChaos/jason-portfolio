@@ -12,15 +12,18 @@ import { AboutMe } from "@/Section/AboutMe/ui/AboutMe";
 import { BackToTopButton } from "@/Section/shared/ui/BackToTopButton";
 import { WorkExperience } from "@/Section/workExperience/ui/workExperience";
 import { Skill } from "@/Section/Skill/ui/Skill";
+import { CaseStudies } from "@/Section/CaseStudies/ui/CaseStudies";
 
 export type SectionType = {
   id: string;
   header?: {
     titleName: string;
-    quote: string;
+    quote?: string;
+    description?: string;
   };
   icon: IconsType;
   menuName: string;
+  fullBleed?: boolean;
   children: React.ReactNode;
 };
 
@@ -32,17 +35,18 @@ export default async function Home({ params }: { params: Promise<{ lang: Locale 
       id: "home",
       icon: "home",
       menuName: menu.home,
+      fullBleed: true,
       children: <Hero lang={lang} />,
     },
     {
-      id: "about",
-      icon: "avatar",
+      id: "case-studies",
+      icon: "idea",
       header: {
-        titleName: headers.aboutMe,
-        quote: headers.aboutMeQuote,
+        titleName: headers.caseStudies,
+        description: headers.caseStudiesQuote,
       },
-      menuName: menu.about,
-      children: <AboutMe lang={lang} />,
+      menuName: menu.caseStudies,
+      children: <CaseStudies lang={lang} />,
     },
     {
       id: "work",
@@ -63,6 +67,16 @@ export default async function Home({ params }: { params: Promise<{ lang: Locale 
       icon: "folder",
       menuName: headers.project,
       children: <Projects lang={lang} />,
+    },
+    {
+      id: "about",
+      icon: "avatar",
+      header: {
+        titleName: headers.aboutMe,
+        quote: headers.aboutMeQuote,
+      },
+      menuName: menu.about,
+      children: <AboutMe lang={lang} />,
     },
     {
       id: "skill",
@@ -105,6 +119,7 @@ export default async function Home({ params }: { params: Promise<{ lang: Locale 
             id={section.id}
             header={section.header}
             useSecondaryBgColor={index % 2 === 0}
+            fullBleed={section.fullBleed}
           >
             {section.children}
           </Section>

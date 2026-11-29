@@ -31,13 +31,13 @@ export const MenuSection: React.FC<Props> = (props: Props) => {
               bounce: 0,
               duration: 0.6,
             }}
-            className={`${tagMap.sm.className} lg:hidden flex`}
+            className={`${tagMap.sm.className} lg:hidden flex whitespace-nowrap`}
           >
             {props.name}
           </motion.span>
         )}
 
-        <Typography text={props.name} type="sm" className={"hidden lg:flex"} />
+        <Typography text={props.name} type="sm" className={"hidden lg:flex whitespace-nowrap"} />
       </div>
     </Link>
   );
