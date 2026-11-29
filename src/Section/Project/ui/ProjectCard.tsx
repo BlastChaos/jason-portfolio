@@ -56,6 +56,7 @@ export const ProjectCard = async (props: { project: ProjectInfo; lang: Locale })
               src={project.icons[0]}
               fill
               alt={`${project.content[props.lang].title} project preview`}
+              sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
               className="object-contain p-6 transition-transform duration-500 group-hover:scale-105"
             />
           </Link>
@@ -64,6 +65,7 @@ export const ProjectCard = async (props: { project: ProjectInfo; lang: Locale })
             src={project.icons[0]}
             fill
             alt={`${project.content[props.lang].title} project preview`}
+            sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
             className="object-contain p-6 transition-transform duration-500 group-hover:scale-105"
           />
         )}
@@ -77,7 +79,7 @@ export const ProjectCard = async (props: { project: ProjectInfo; lang: Locale })
             {mainLink ? (
               <Link href={mainLink} target="_blank" className="w-fit">
                 <Typography
-                  type="h4"
+                  type="h3"
                   text={project.content[props.lang].title}
                   className={cn(
                     "font-bold leading-tight transition-colors",
@@ -87,7 +89,7 @@ export const ProjectCard = async (props: { project: ProjectInfo; lang: Locale })
               </Link>
             ) : (
               <Typography
-                type="h4"
+                type="h3"
                 text={project.content[props.lang].title}
                 className="font-bold leading-tight"
               />
@@ -105,6 +107,10 @@ export const ProjectCard = async (props: { project: ProjectInfo; lang: Locale })
               <Link
                 href={project.githubLink}
                 target="_blank"
+                aria-label={projectsDict.codeLabel.replace(
+                  "{title}",
+                  project.content[props.lang].title,
+                )}
                 className="text-muted-foreground hover:text-foreground transition-colors bg-secondary-background p-2 rounded-md hover:bg-secondary-background/80"
               >
                 <Icons iconType="github" size="sm" />
@@ -114,6 +120,10 @@ export const ProjectCard = async (props: { project: ProjectInfo; lang: Locale })
               <Link
                 href={project.projectLink}
                 target="_blank"
+                aria-label={projectsDict.siteLabel.replace(
+                  "{title}",
+                  project.content[props.lang].title,
+                )}
                 className="text-muted-foreground hover:text-foreground transition-colors bg-secondary-background p-2 rounded-md hover:bg-secondary-background/80"
               >
                 <Icons iconType="link" size="sm" />

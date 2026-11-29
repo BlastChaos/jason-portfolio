@@ -112,7 +112,7 @@ export default async function Home({ params }: { params: Promise<{ lang: Locale 
   return (
     <div className="relative w-full overflow-x-hidden">
       <Menu lang={lang} sections={sections} />
-      <div>
+      <main>
         {sections.map((section, index) => (
           <Section
             key={section.id}
@@ -124,7 +124,7 @@ export default async function Home({ params }: { params: Promise<{ lang: Locale 
             {section.children}
           </Section>
         ))}
-      </div>
+      </main>
       <BackToTopButton label={menu.backToTop} />
 
       <Footer lang={lang} />

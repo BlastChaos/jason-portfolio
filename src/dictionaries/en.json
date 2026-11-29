@@ -70,7 +70,9 @@
   "projects": {
     "school": "School",
     "work": "Work",
-    "personal": "Personal"
+    "personal": "Personal",
+    "codeLabel": "View the code of {title} on GitHub",
+    "siteLabel": "Visit {title}"
   },
   "workExperience": {
     "present": "Present",
@@ -102,7 +104,8 @@
       "backendAndData": "Backend & Data",
       "devOpsAndTools": "DevOps & Tools",
       "softSkills": "Communication & Soft Skills"
-    }
+    },
+    "levelsInfo": "What the skill levels mean"
   },
   "metadata": {
     "title": "Jason Brutus | Portfolio",

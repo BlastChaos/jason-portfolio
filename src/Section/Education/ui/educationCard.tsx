@@ -37,9 +37,9 @@ export const EducationCard: React.FC<Props> = async (props: Props) => {
         </div>
         <div className="flex flex-col gap-1">
           <Typography
-            type={"h4"}
+            type={"h3"}
             text={props.educationInfo.langInfo[props.lang].tittleName}
-            className="font-bold leading-tight"
+            className="text-lg font-bold leading-tight"
           />
           <a href={props.educationInfo.website} target="_blank" rel="noopener noreferrer">
             <Typography
@@ -89,7 +89,7 @@ export const EducationCard: React.FC<Props> = async (props: Props) => {
             <div className="flex flex-row items-center gap-2 mb-1">
               <div className="h-4 w-1 bg-primary rounded-full"></div>
               <Typography
-                type={"h5"}
+                type={"h4"}
                 text={`${education.keyCourses}`}
                 className="text-sm uppercase tracking-wide"
               />

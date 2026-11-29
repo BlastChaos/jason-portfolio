@@ -8,6 +8,7 @@ import { useState } from "react";
 import { LevelMeter } from "./LevelMeter";
 
 type Props = {
+  label: string;
   info: {
     name: string;
     level: number;
@@ -18,7 +19,7 @@ export const InfoTooltip: React.FC<Props> = (props: Props) => {
   const [isOpen, setIsOpen] = useState(false);
   return (
     <Tooltip open={isOpen} onOpenChange={setIsOpen}>
-      <TooltipTrigger onClick={() => setIsOpen((open) => !open)}>
+      <TooltipTrigger aria-label={props.label} onClick={() => setIsOpen((open) => !open)}>
         <Icons iconType={"info"} size={"md"} />
       </TooltipTrigger>
       <TooltipContent className="max-w-[80vw] break-normal">

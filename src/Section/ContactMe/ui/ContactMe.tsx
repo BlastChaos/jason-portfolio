@@ -87,7 +87,7 @@ export const ContactMe: React.FC<Props> = async (props: Props) => {
               <div className="flex flex-col gap-4">
                 <div className="flex flex-row items-center gap-3">
                   <Icons iconType={method.icon} size="lg" />
-                  <Typography type="h4" text={method.label} />
+                  <Typography type="h3" text={method.label} className="text-lg" />
                 </div>
                 <div className="flex flex-row flex-wrap items-center gap-3">
                   <Link

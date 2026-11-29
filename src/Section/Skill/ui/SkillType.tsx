@@ -35,7 +35,7 @@ export const SkillType: React.FC<Props> = async (props: Props) => {
   return (
     <div className="relative flex md:flex-row flex-col gap-4">
       <div className="md:hidden flex justify-center">
-        <InfoTooltip info={Object.values(proficencyInfo)} />
+        <InfoTooltip label={skill.levelsInfo} info={Object.values(proficencyInfo)} />
       </div>
       {Object.entries(proficencyInfo).map(([key, value]) => (
         <div key={key} className="flex flex-row gap-1 items-center">
@@ -44,7 +44,7 @@ export const SkillType: React.FC<Props> = async (props: Props) => {
         </div>
       ))}
       <div className="md:flex hidden items-center">
-        <InfoTooltip info={Object.values(proficencyInfo)} />
+        <InfoTooltip label={skill.levelsInfo} info={Object.values(proficencyInfo)} />
       </div>
     </div>
   );

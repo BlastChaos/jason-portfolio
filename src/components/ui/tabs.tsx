@@ -23,13 +23,14 @@ export const Tabs = (props: AnimatedTabsProps) => {
   return (
     <div className={cn("flex flex-row gap-2", props.className)}>
       {props.tabs.map((tab) => (
-        <button
+        // A plain wrapper: the label passed in (a link, for the menu) is what gets clicked and focused.
+        // A <button> here would nest a link inside a button, which is invalid and shrinks the tap target.
+        <div
           key={tab.id}
           onClick={() => props.onTabChange?.(tab.id)}
           className={cn(
-            "relative rounded-[--radius] px-3 py-1.5 text-sm font-medium",
-            "text-foreground outline-ring transition",
-            "focus-visible:outline-2",
+            "relative rounded-[--radius] text-sm font-medium",
+            "text-foreground transition",
             props.currentTab === tab.id ? "" : "hover:text-foreground/60",
           )}
         >
@@ -48,7 +49,7 @@ export const Tabs = (props: AnimatedTabsProps) => {
               props.currentTab === tab.id && "text-primary-foreground",
             )}
           />
-        </button>
+        </div>
       ))}
     </div>
   );
