@@ -58,7 +58,7 @@ export const Typewriter: React.FC<Props> = (props: Props) => {
     return () => clearTimeout(timeout);
   }, [currentIndex, displayText, isDeleting, currentTextIndex, props.texts]);
 
-  const cursorClassName = "text-4xl md:text-5xl font-extralight";
+  const cursorClassName = "text-2xl md:text-3xl font-light";
 
   return (
     // Every phrase is laid out invisibly in the same grid cell, so the block
@@ -70,14 +70,18 @@ export const Typewriter: React.FC<Props> = (props: Props) => {
           aria-hidden
           className="invisible col-start-1 row-start-1 whitespace-pre-wrap"
         >
-          <Typography type={"h2"} className={"inline font-extralight"} text={text} />
+          <Typography
+            type={"lg"}
+            className={"inline font-medium text-2xl md:text-3xl"}
+            text={text}
+          />
           <span className={cursorClassName}>{CURSOR_CHAR}</span>
         </div>
       ))}
       <div className="col-start-1 row-start-1 whitespace-pre-wrap">
         <Typography
-          type={"h2"}
-          className={"inline font-extralight"}
+          type={"lg"}
+          className={"inline font-medium text-2xl md:text-3xl"}
           text={displayText.length === 0 ? " " : displayText}
         />
         <motion.span

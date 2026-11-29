@@ -15,8 +15,8 @@ type Props = {
   className?: ClassValue;
 };
 export const tagMap: Record<Props["type"], PropsInfo> = {
-  h1: { type: "h1", className: "text-5xl md:text-6xl font-bold" },
-  h2: { type: "h2", className: "text-4xl md:text-5xl font-bold" },
+  h1: { type: "h1", className: "font-display text-6xl md:text-8xl font-semibold leading-none" },
+  h2: { type: "h2", className: "font-display text-5xl md:text-6xl font-semibold leading-none" },
   h3: { type: "h3", className: "text-xl font-bold" },
   h4: { type: "h4", className: "text-lg font-bold" },
   h5: { type: "h5", className: "text-base font-bold" },

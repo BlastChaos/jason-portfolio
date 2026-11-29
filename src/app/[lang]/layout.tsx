@@ -1,15 +1,12 @@
 import { Locale, getDictionary } from "@/dictionaries/dictionaries";
 import { Metadata } from "next";
-import { Poppins } from "next/font/google";
+import { Geist, Handjet } from "next/font/google";
 import "../globals.css";
 import { LINKEDIN_URL } from "@/Section/ContactMe/utilities/contactInfo";
 import { Providers } from "@/components/providers";
 
-const poppins = Poppins({
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
-  variable: "--font-sans",
-});
+const geist = Geist({ subsets: ["latin"], variable: "--font-geist" });
+const handjet = Handjet({ subsets: ["latin"], variable: "--font-handjet" });
 
 type Props = {
   children: React.ReactNode;
@@ -69,7 +66,7 @@ export default async function LangLayout({ children, params }: Props) {
       <head>
         <link rel="icon" href="/favicon.ico" sizes="any" />
       </head>
-      <body className={`${poppins.variable} antialiased`}>
+      <body className={`${geist.variable} ${handjet.variable} font-sans antialiased`}>
         <Providers>{children}</Providers>
       </body>
     </html>
