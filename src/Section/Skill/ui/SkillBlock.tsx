@@ -11,6 +11,7 @@ type Props = {
   skills: Skill[];
   icon: IconsType;
   lang: Locale;
+  levelNames: Record<Proficency, string>;
 };
 
 export const SkillBlock: React.FC<Props> = (props: Props) => {
@@ -38,7 +39,12 @@ export const SkillBlock: React.FC<Props> = (props: Props) => {
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-4">
         {skills.map((skill, index) => (
-          <SkillCard key={`${props.title}-${index}`} skill={skill} lang={props.lang} />
+          <SkillCard
+            key={`${props.title}-${index}`}
+            skill={skill}
+            lang={props.lang}
+            levelName={props.levelNames[skill.proficiency]}
+          />
         ))}
       </div>
     </Card>

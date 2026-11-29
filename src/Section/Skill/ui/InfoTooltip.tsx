@@ -5,11 +5,12 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 import { Typography } from "@/components/ui/typography";
 
 import { useState } from "react";
+import { LevelMeter } from "./LevelMeter";
 
 type Props = {
   info: {
     name: string;
-    color: string;
+    level: number;
     description: string;
   }[];
 };
@@ -27,12 +28,7 @@ export const InfoTooltip: React.FC<Props> = (props: Props) => {
               key={`tooltip-${info.name}`}
               className="text-center flex flex-row items-center gap-2 text-wrap"
             >
-              <div
-                className={`rounded-full w-3 h-3`}
-                style={{
-                  backgroundColor: info.color,
-                }}
-              />
+              <LevelMeter level={info.level} className="shrink-0" />
               <div>
                 <Typography type={"sm"} text={info.name} />
                 {": "}

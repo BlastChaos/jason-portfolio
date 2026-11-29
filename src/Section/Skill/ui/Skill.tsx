@@ -11,6 +11,12 @@ type Props = {
 
 export const Skill: React.FC<Props> = async (props: Props) => {
   const { skill } = await getDictionary(props.lang);
+  const levelNames = {
+    proficient: skill.proficient,
+    intermediate: skill.intermediate,
+    familiar: skill.familiar,
+    learning: skill.learning,
+  };
 
   return (
     <div className="flex flex-col gap-8">
@@ -25,6 +31,7 @@ export const Skill: React.FC<Props> = async (props: Props) => {
               skills={skillsInfo.frontend}
               icon={"computer"}
               lang={props.lang}
+              levelNames={levelNames}
             />
           </CustomAnimation>
 
@@ -34,6 +41,7 @@ export const Skill: React.FC<Props> = async (props: Props) => {
               skills={skillsInfo.backendAndData}
               icon={"database"}
               lang={props.lang}
+              levelNames={levelNames}
             />
           </CustomAnimation>
 
@@ -43,6 +51,7 @@ export const Skill: React.FC<Props> = async (props: Props) => {
               skills={skillsInfo.devOpsAndTools}
               icon={"gear"}
               lang={props.lang}
+              levelNames={levelNames}
             />
           </CustomAnimation>
 
@@ -52,6 +61,7 @@ export const Skill: React.FC<Props> = async (props: Props) => {
               skills={skillsInfo.softSkills}
               icon={"idea"}
               lang={props.lang}
+              levelNames={levelNames}
             />
           </CustomAnimation>
         </div>
