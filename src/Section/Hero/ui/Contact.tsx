@@ -9,7 +9,7 @@ import Link from "next/link";
 
 export const Contact: React.FC = () => {
   return (
-    <div className="flex flex-row gap-4 md:justify-start justify-center">
+    <div className="flex flex-row gap-3 justify-start">
       <Link href={GITHUB_URL} target="_blank" aria-label="Visit my GitHub profile">
         <IconButton
           variant={"secondary"}

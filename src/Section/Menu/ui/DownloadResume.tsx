@@ -6,6 +6,7 @@ type Props = {
   lang: Locale;
   resumeText: string;
   className?: string;
+  size?: "default" | "lg";
 };
 
 const RESUME_URL =
@@ -18,7 +19,8 @@ export const DownloadResume: React.FC<Props> = (props: Props) => {
         text={props.resumeText}
         variant={"secondary"}
         icon="download"
-        className={props.className}
+        size={props.size}
+        className={props.className ?? "w-full"}
       />
     </Link>
   );
