@@ -3,7 +3,7 @@ import type { ProjectInfo } from "../types";
 export default {
   slug: "logbook",
   bgColor: "#FF9300",
-  icons: ["/civalgo/home.png", "/civalgo/employees.png", "/civalgo/map.png", "/civalgo/task.png"],
+  icons: ["/civalgo/logbook-offline-hours.png", "/civalgo/logbook-new-entry.png"],
   tags: [
     "reactNative",
     "expo",
@@ -16,7 +16,10 @@ export default {
     "typescript",
     "nodejs",
   ],
-  projectLink: "https://www.civalgo.com/en/logbook-by-civalgo",
+  projectLink: {
+    en: "https://www.civalgo.com/en/software/mobile-app",
+    fr: "https://www.civalgo.com/logiciel/application-mobile",
+  },
   type: "work",
   companyName: "Civalgo",
   from: new Date("2025-01-05"),

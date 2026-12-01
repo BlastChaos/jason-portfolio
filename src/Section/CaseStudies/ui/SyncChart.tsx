@@ -1,34 +1,18 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
 import type { Locale } from "@/dictionaries/dictionaries";
 import { syncErrorRate } from "@/content/caseStudies";
 import { cn } from "@/utilities/utils";
+import { useDrawOnView } from "../utilities/useDrawOnView";
 
 type Props = { lang: Locale; className?: string };
 
 const max = Math.max(...syncErrorRate.map((point) => point.rate));
 
 export function SyncChart({ lang, className }: Props) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [drawn, setDrawn] = useState(false);
+  const { ref, drawn } = useDrawOnView<HTMLDivElement>();
   const format = (rate: number) =>
     `${rate.toLocaleString(lang === "fr" ? "fr-CA" : "en-CA", { minimumFractionDigits: 2 })}${lang === "fr" ? " %" : "%"}`;
-
-  // Draws once, the first time half of the chart is on screen.
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setDrawn(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.5 },
-    );
-    if (ref.current) observer.observe(ref.current);
-    return () => observer.disconnect();
-  }, []);
 
   return (
     <div
@@ -37,7 +21,7 @@ export function SyncChart({ lang, className }: Props) {
       aria-label={syncErrorRate
         .map((point) => `${point.month[lang]} 2026: ${format(point.rate)}`)
         .join(", ")}
-      className={cn("grid grid-cols-6 items-end gap-3 h-full", className)}
+      className={cn("grid grid-cols-6 grid-rows-1 items-end gap-3", className)}
     >
       {syncErrorRate.map((point, index) => {
         const last = index === syncErrorRate.length - 1;

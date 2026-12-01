@@ -8,6 +8,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ProjectInfo, ProjectType } from "@/content/types";
 import { cn } from "@/utilities/utils";
+import { projectLinkFor } from "@/content/projects/link";
 
 export const ProjectCard = async (props: { project: ProjectInfo; lang: Locale }) => {
   const project = props.project;
@@ -29,7 +30,8 @@ export const ProjectCard = async (props: { project: ProjectInfo; lang: Locale })
 
   const typeInfo = projectTypesName[project.type];
 
-  const mainLink = project.projectLink ?? project.githubLink;
+  const projectLink = projectLinkFor(project, props.lang);
+  const mainLink = projectLink ?? project.githubLink;
 
   return (
     <Card
@@ -116,9 +118,9 @@ export const ProjectCard = async (props: { project: ProjectInfo; lang: Locale })
                 <Icons iconType="github" size="sm" />
               </Link>
             )}
-            {project.projectLink && (
+            {projectLink && (
               <Link
-                href={project.projectLink}
+                href={projectLink}
                 target="_blank"
                 aria-label={projectsDict.siteLabel.replace(
                   "{title}",

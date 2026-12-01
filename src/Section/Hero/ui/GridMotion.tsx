@@ -4,12 +4,15 @@ import Image from "next/image";
 import { useEffect, useRef } from "react";
 import styles from "./Hero.module.css";
 import type { Tile } from "../utilities/heroTiles";
+import type { Locale } from "@/dictionaries/dictionaries";
+import { SyncChart } from "@/Section/CaseStudies/ui/SyncChart";
+import { LatencyChart } from "@/Section/CaseStudies/ui/LatencyChart";
 
 const ROWS = 4;
 const PER_ROW = 7;
 const DRIFT_SPEED = 0.00018;
 
-export function GridMotion({ tiles }: { tiles: Tile[] }) {
+export function GridMotion({ tiles, lang }: { tiles: Tile[]; lang: Locale }) {
   const rowRefs = useRef<(HTMLDivElement | null)[]>([]);
   const paused = useRef<boolean[]>(Array.from({ length: ROWS }, () => false));
   const containerRef = useRef<HTMLDivElement>(null);
@@ -91,6 +94,14 @@ export function GridMotion({ tiles }: { tiles: Tile[] }) {
                       loading={rowIndex === 0 ? "eager" : "lazy"}
                       className={styles.gridImage}
                     />
+                  ) : tile.kind === "chart" ? (
+                    <div className={styles.gridChart}>
+                      {tile.chart === "sync" ? (
+                        <SyncChart lang={lang} className="h-full" />
+                      ) : (
+                        <LatencyChart lang={lang} className="h-full" />
+                      )}
+                    </div>
                   ) : (
                     <div
                       className={styles.gridPlaceholder}

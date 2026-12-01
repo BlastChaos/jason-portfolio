@@ -10,7 +10,8 @@ type ProjectBase = {
   tags: Tag[];
   icons: string[];
   githubLink?: string;
-  projectLink?: string;
+  /** One URL, or one per language when the site has both. */
+  projectLink?: string | Record<Locale, string>;
   bgColor: string;
   from: Date;
   to?: Date;
@@ -62,6 +63,7 @@ export type CaseStudyAccent = "amber" | "sky" | "pink" | "mint";
 
 export type CaseStudyMedia =
   | { kind: "syncChart" }
+  | { kind: "latencyChart" }
   | { kind: "phones"; screens: string[] }
   | { kind: "image"; src: string }
   // Until the real screenshot or clip exists, the card says what will go there.

@@ -58,6 +58,10 @@ export default {
               text: "Both fixes shipped at the end of July. The share of changes that failed to sync went from 2.00% in June to 0.24% in November, and the number of people who hit a sync error in a month fell by 82%. Traffic stayed at about the same level the whole time, so this is a real drop, not a quieter app.",
             },
             {
+              type: "paragraph",
+              text: "The October bump came from one user. A report that never got created on the server kept failing, and so did every attempt to delete it: failed deletions went from 184 in September to 282 in October. Once that cascade was fixed, they fell to 33 in November.",
+            },
+            {
               type: "table",
               head: ["Cause", "June", "November"],
               rows: [
@@ -147,6 +151,10 @@ export default {
             {
               type: "paragraph",
               text: "Les deux correctifs sont sortis fin juillet. La part des changements qui échouaient est passée de 2,00 % en juin à 0,24 % en novembre, et le nombre de personnes touchées par une erreur dans le mois a baissé de 82 %. Le trafic est resté à peu près au même niveau tout du long : c’est une vraie baisse, pas une application plus tranquille.",
+            },
+            {
+              type: "paragraph",
+              text: "La hausse d’octobre venait d’un seul utilisateur. Un rapport jamais créé sur le serveur échouait sans cesse, tout comme chaque tentative de le supprimer : les suppressions échouées sont passées de 184 en septembre à 282 en octobre. Une fois cette cascade corrigée, elles sont tombées à 33 en novembre.",
             },
             {
               type: "table",

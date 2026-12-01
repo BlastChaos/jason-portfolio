@@ -6,7 +6,7 @@ export default {
   companyName: "Civalgo",
   year: 2026,
   tags: ["Go", "Slack API", "GitLab", "Claude Code"],
-  media: { kind: "placeholder", label: { en: "Gecko in Slack", fr: "Gecko dans Slack" } },
+  media: { kind: "image", src: "/civalgo/gecko-slack.png" },
   content: {
     en: {
       title: "Replacing a paid tool with one I built in days",

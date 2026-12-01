@@ -4,6 +4,7 @@ import type { Locale } from "@/dictionaries/dictionaries";
 import type { CaseStudyAccent, CaseStudyInfo } from "@/content/types";
 import { cn } from "@/utilities/utils";
 import { SyncChart } from "./SyncChart";
+import { LatencyChart } from "./LatencyChart";
 
 // Full class names, so Tailwind can see them.
 const accentClasses: Record<CaseStudyAccent, { text: string; media: string; border: string }> = {
@@ -89,6 +90,8 @@ function CardMedia({
   switch (media.kind) {
     case "syncChart":
       return <SyncChart lang={lang} className="absolute inset-x-7 top-6 bottom-4" />;
+    case "latencyChart":
+      return <LatencyChart lang={lang} className="absolute inset-x-7 top-5 bottom-4" />;
     case "phones":
       return (
         <div className="absolute inset-x-6 top-6 bottom-0 flex justify-center gap-4">

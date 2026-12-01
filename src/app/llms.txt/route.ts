@@ -2,6 +2,7 @@ import { getDictionary } from "@/dictionaries/dictionaries";
 import { caseStudies } from "@/content/caseStudies";
 import { work } from "@/content/work";
 import { projects } from "@/content/projects";
+import { projectLinkFor } from "@/content/projects/link";
 import {
   DEVPOST_URL,
   EMAIL_ADDRESS,
@@ -42,8 +43,14 @@ export async function GET() {
     return `- ${heading} (${study.companyName}, ${study.year}): ${metric} ${metricLabel}. ${summary}`;
   });
 
-  const projectLines = projects.map(({ content: { en }, projectLink, githubLink, from, to }) => {
-    const link = projectLink ?? githubLink;
+  const projectLines = projects.map((project) => {
+    const {
+      content: { en },
+      githubLink,
+      from,
+      to,
+    } = project;
+    const link = projectLinkFor(project, "en") ?? githubLink;
     const title = link ? `[${en.title}](${link})` : en.title;
     return `- ${title} (${yearRange(from, to)}): ${en.shortDescription}`;
   });

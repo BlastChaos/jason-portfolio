@@ -18,7 +18,7 @@ export const Hero: React.FC<Props> = async (props: Props) => {
 
   return (
     <div className={styles.hero}>
-      <GridMotion tiles={getHeroTiles(props.lang)} />
+      <GridMotion tiles={getHeroTiles(props.lang)} lang={props.lang} />
       <div className={styles.scrim} aria-hidden="true" />
       <div className={styles.shield} aria-hidden="true" />
 

@@ -155,7 +155,7 @@ function Block({ block, lang }: { block: CaseStudyBlock; lang: Locale }) {
     case "syncChart":
       return (
         <div className="h-64 rounded-xl border bg-sky/10 px-6 pt-6 pb-4">
-          <SyncChart lang={lang} />
+          <SyncChart lang={lang} className="h-full" />
         </div>
       );
   }

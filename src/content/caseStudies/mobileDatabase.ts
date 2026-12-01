@@ -6,7 +6,10 @@ export default {
   companyName: "Civalgo",
   year: 2026,
   tags: ["Expo", "SQLite", "Drizzle"],
-  media: { kind: "phones", screens: ["/civalgo/home.png", "/civalgo/task.png"] },
+  media: {
+    kind: "phones",
+    screens: ["/civalgo/logbook-offline-hours.png", "/civalgo/logbook-new-entry.png"],
+  },
   content: {
     en: {
       title: "Replacing the mobile app's database without users noticing",
